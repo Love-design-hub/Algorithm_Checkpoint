@@ -1,0 +1,41 @@
+ALGORITHM Sentence_Analysis
+BEGIN
+
+    Read sentence
+
+   // Initialize counters
+   length := 0
+   words := 1
+   vowels := 0
+
+   // Loop through each character in the sentence
+   FOR i := 0 TO length of sentence - 1 DO
+       char := character at position i in sentence
+
+       // Count every character 
+       length := length + 1 
+
+       // Count words by detecting spaces
+       IF char = space THEN
+          words := words + 1
+        ENDIF
+
+       // Count vowels (a, e, i, o, u, both uppercase and lowercase)
+       IF char is a vowel THEN
+          vowels := vowels + 1
+        ENDIF
+
+        // Stop counting at the period
+        IF char = '.' THEN
+            BREAK
+        ENDIF
+    ENDFOR
+
+    // Display the results
+    Display "Sentence length: ", length
+    Display "Number of words: ", words
+    Display "Number of vowels: ", vowels
+END
+
+
+    
